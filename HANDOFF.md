@@ -215,7 +215,7 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 | OutRun C2C (homebrew de ArkRetro) `h-orc2c8_dc2naomict` | ✅ versión final aprobada en el mueble | Crazy Taxi |
 | NesterDC `nesterdc` | arranca y el menú responde; las correcciones (letra, sonido, carpetas) sin probar | Crazy Taxi |
 | NesterDC SE `nesterse` | el binario original daba negro en placa; **recompilado** desde los fuentes (`homebrew/nesterse/build_nesterse.sh`, KOS 680d1862 + `NAOMI_HOST`, menús .js de la v1.1): ✅ **probado en placa** (2026-11-26): arranca, suena y START + volante derecha vuelve al explorador. `h-nesterse_naomi.bin.gz` en la .251 | Crazy Taxi |
-| Gens4All 4.3 (Mega Drive, repo `gens4all-naomi`) `gens4all` / `gens4all_ct` | ✅ en placa sonido y mandos (2026-11-26); con la imagen en -m4-single-only (2026-11-26) los juegos se quedaban en negro y la lista sin cursor; arreglado en Flycast (2026-12-01: fondos, cursor, START), sin reprobar. Imagen nueva en `megadrive/` del usuario, **sin subir a la .251** (apagada) | Crazy Taxi |
+| Gens4All 4.3 (Mega Drive, repo `gens4all-naomi`) `gens4all` / `gens4all_ct` | ✅ en placa sonido y mandos (2026-11-26); con la imagen en -m4-single-only (2026-11-26) los juegos se quedaban en negro y la lista sin cursor; arreglado en Flycast (2026-12-01: fondos, cursor, START), sin reprobar. Imagen nueva en la .251 (2026-12-01, mismo nombre), sin probar en placa | Crazy Taxi |
 | Ikaruga (JP) `dc-ikaruga` | ✅ con VMU desbloqueada (mandos `joy`) | estándar |
 | SF3 Double Impact `dc-sf3di` | ✅ menú y los dos juegos, con VMU | estándar |
 | SSF2X (inglés, ComradeSnarky) `dc-ssf2x_en` | ✅ con VMU | estándar |
@@ -278,8 +278,8 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   ahora (2026-12-01) todo va en el ABI de KallistiOS y el ensamblador ordena los float al entrar
   (`float_args.S.h`). La lista perdía el cursor porque la `pvr_prim()` de la KOS 2.2 exige datos alineados a 8 y
   `loader.c` le pasa estructuras de la pila (alineadas a 4): Flycast no lo nota, el SH4 sí. Detalle en el
-  `docs/plan.md` de gens4all-naomi. Imagen nueva en `megadrive/` del usuario, **sin subir a la .251** (estaba apagada)
-  y **sin probar en placa**. **Ojo para otros ports de homebrew con ensamblador SH4 propio.** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
+  `docs/plan.md` de gens4all-naomi. Imagen nueva subida a la .251 con el mismo nombre
+  (2026-12-01), **sin probar en placa**. **Ojo para otros ports de homebrew con ensamblador SH4 propio.** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
   Dreamcast-Talk, que corta a los bots) y el disco de Gens4Dreams están en `megadrive/` de la carpeta del usuario.
 - Ideas del usuario: un aviso visible de "guardado"; vibración → force feedback.
 - `app/loader.bin` tampoco lleva los arreglos del 2026-11-26 (MIE que se quedaba en fetch con una respuesta corta, y la
