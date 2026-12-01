@@ -27,3 +27,17 @@ index 7b4c85202..88fe32ed0 100644
  		return;
  	addrspace::mapHandler(elanRegHandler, base | 8, base | 8);
  	addrspace::mapHandler(elanCmdHandler, base | 9, base | 9);
+diff --git a/core/emulator.cpp b/core/emulator.cpp
+index ecde8d5ab..65860d143 100644
+--- a/core/emulator.cpp
++++ b/core/emulator.cpp
+@@ -477,6 +477,9 @@ static void setPlatform(int platform)
+ 		settings.platform.aram_size = 8_MB;
+ 		settings.platform.bios_size = 2_MB;
+ 		settings.platform.flash_size = 32_KB;	// battery-backed ram
++		// (local test patch) FC_ELAN: the NAOMI 2 ELAN on a NAOMI board (dc2naomi images do not boot with the NAOMI 2 BIOS)
++		if (getenv("FC_ELAN"))
++			elan::ERAM_SIZE = 32_MB;
+ 		break;
+ 	case DC_PLATFORM_NAOMI2:
+ 		settings.platform.ram_size = 32_MB;
