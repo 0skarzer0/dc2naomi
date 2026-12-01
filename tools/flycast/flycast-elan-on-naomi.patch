@@ -1,0 +1,29 @@
+diff --git a/core/hw/pvr/elan.cpp b/core/hw/pvr/elan.cpp
+index 7b4c85202..88fe32ed0 100644
+--- a/core/hw/pvr/elan.cpp
++++ b/core/hw/pvr/elan.cpp
+@@ -1313,6 +1313,7 @@ static void setStateParams(PolyParam& pp, const ICHList *list)
+ 
+ static void sendPolygon(ICHList *list)
+ {
++	if (getenv("FC_ELAN_LOG")) fprintf(stderr, "ELAN ich flags %x n %d\n", list->flags, list->vtxCount);
+ 	bool needClipping;
+ 
+ 	switch (list->flags)
+@@ -1475,6 +1476,7 @@ static void executeCommand(u8 *data, int size)
+ 	{
+ 		const int oldSize = size;
+ 		ElanBase *cmd = (ElanBase *)data;
++		if (getenv("FC_ELAN_LOG")) fprintf(stderr, "ELAN cmd %08x size %d\n", cmd->pcw.full, size);
+ 		if (cmd->pcw.naomi2)
+ 		{
+ 			switch(cmd->pcw.n2Command)
+@@ -1810,7 +1812,7 @@ void vmem_init()
+ 
+ void vmem_map(u32 base)
+ {
+-	if (!settings.platform.isNaomi2())
++	if (!settings.platform.isNaomi2() && !getenv("FC_ELAN")) // (local test patch) FC_ELAN
+ 		return;
+ 	addrspace::mapHandler(elanRegHandler, base | 8, base | 8);
+ 	addrspace::mapHandler(elanCmdHandler, base | 9, base | 9);
