@@ -829,10 +829,12 @@ GAMES["fzerox_dbg"] = dict(GAMES["fzerox"], title="F-ZERO X DBG", flags=0x9C0C) 
 # Virtua Racing Deluxe (32X, USA) by vr32x-naomi (https://github.com/0skarzer0/vr32x-naomi, build_vr.sh): the core of
 # PokaMilkTea's VirtuaRacingDeluxeEnhanced (PicoDrive + the race's 3D rewritten in C) on KallistiOS 9926b70a +
 # NAOMI_HOST (the dkr-naomi patch). The disc holds IP.BIN, 1ST_READ.BIN and the user's ROM (VR.32X), which the program
-# loads at boot. Pads: "wheel" (the cabinet's default) for now; the port reads the wheel and pedals in analog.
+# loads at boot. Pads: "wheelud" (2026-12-02, the user's scheme: a 3-button Mega Drive pad): wheel = left/right (the
+# port reads it in analog), lever = up/down (gears), gas = B, brake = A (analog in the race), START + gas = C (view);
+# the port turns the map's Y into C and keeps the pedals while START is held (port/main.c pad_read).
 GAMES["vr32x"] = {
     "title": "VIRTUA RACING DELUXE",
-    "pads": "wheel",
+    "pads": "wheelud",
     "region": 1,          # USA
     "language": 1,        # English
     "layout": "rebuild",
