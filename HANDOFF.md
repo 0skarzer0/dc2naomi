@@ -285,7 +285,8 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   START al soltarlo, así que el residente ahora lo manda mientras se mantiene, tras ~1 s solo (sin pulso al soltar), y
   Gens4All vuelve a la lista tras otro segundo (✅ en placa 2026-12-02; NesterDC no lo usa).
   A con los dos pedales a la vez (Gens4All, solo con `PROFILE=gens4all_ct`: `-DG4A_PEDALS`; el residente no cambia,
-  NesterDC sigue igual): subido el 2026-12-02, sin probar en placa.
+  NesterDC sigue igual): ✅ en placa 2026-12-02. Pulsar START deprisa juntaba los pulsos de 30 lecturas en un START
+  largo y Gens4All volvía a la lista: el residente corta el pulso anterior al pulsar de nuevo (subido 2026-12-02, sin probar).
   Sonic no rueda con el volante girado: es del juego (Sonic 1 no rueda con izquierda/derecha pulsadas, igual en Mega Drive).
   **Ojo para otros ports de homebrew con ensamblador SH4 propio o mucha geometría (`opb_overflow_count`).** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
   Dreamcast-Talk, que corta a los bots) y el disco de Gens4Dreams están en `megadrive/` de la carpeta del usuario.

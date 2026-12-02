@@ -1250,6 +1250,9 @@ static void pad_state(u32 port, u16 *buttons, u8 *rtrig, u8 *ltrig, u8 *joyx, u8
                R trigger, wheel at its right end = START+RIGHT held (the program's ROM menu). */
             if (start) {
                 u32 ltr = fwd ? 255 : 0, rtr = back ? 255 : 0;
+                /* a new press ends the previous tap's pulse (2026-12-02): fast taps no longer join into one long
+                   START (Gens4All took them for START held and went back to the game list) */
+                if (!start_frames) start_pulse = 0;
                 if (acc > 64) { b |= DC_X; start_used = 1; }
                 if (brk > 64) { b |= DC_Y; start_used = 1; }
                 if (fwd || back) start_used = 1;
