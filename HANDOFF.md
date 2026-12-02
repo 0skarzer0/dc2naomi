@@ -215,7 +215,7 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 | OutRun C2C (homebrew de ArkRetro) `h-orc2c8_dc2naomict` | ✅ versión final aprobada en el mueble | Crazy Taxi |
 | NesterDC `nesterdc` | arranca y el menú responde; las correcciones (letra, sonido, carpetas) sin probar | Crazy Taxi |
 | NesterDC SE `nesterse` | el binario original daba negro en placa; **recompilado** desde los fuentes (`homebrew/nesterse/build_nesterse.sh`, KOS 680d1862 + `NAOMI_HOST`, menús .js de la v1.1): ✅ **probado en placa** (2026-11-26): arranca, suena y START + volante derecha vuelve al explorador. `h-nesterse_naomi.bin.gz` en la .251 | Crazy Taxi |
-| Gens4All 4.3 (Mega Drive, repo `gens4all-naomi`) `gens4all` / `gens4all_ct` | ✅ en placa sonido y mandos (2026-11-26); fondos, cursor de la lista y juegos que arrancan en placa (2026-12-01). Sonic se tapaba bajo el lago (bins del PVR sin reserva): arreglado (✅ 2026-12-02); START 2 s = volver a la lista ✅; A = los dos pedales, sin probar | Crazy Taxi |
+| Gens4All 4.3 (Mega Drive, repo `gens4all-naomi`) `gens4all` / `gens4all_ct` | ✅ en placa sonido y mandos (2026-11-26); fondos, cursor de la lista y juegos que arrancan en placa (2026-12-01). Sonic se tapaba bajo el lago (bins del PVR sin reserva): arreglado (✅ 2026-12-02); START 2 s = volver a la lista ✅; pedales acelerador B / freno A / los dos C, sin probar | Crazy Taxi |
 | Ikaruga (JP) `dc-ikaruga` | ✅ con VMU desbloqueada (mandos `joy`) | estándar |
 | SF3 Double Impact `dc-sf3di` | ✅ menú y los dos juegos, con VMU | estándar |
 | SSF2X (inglés, ComradeSnarky) `dc-ssf2x_en` | ✅ con VMU | estándar |
@@ -284,9 +284,10 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   no lo emula. Gens4All pide 2: ✅ en placa (2026-12-02, Sonic se ve). START largo: el mapa `nes` solo manda
   START al soltarlo, así que el residente ahora lo manda mientras se mantiene, tras ~1 s solo (sin pulso al soltar), y
   Gens4All vuelve a la lista tras otro segundo (✅ en placa 2026-12-02; NesterDC no lo usa).
-  A con los dos pedales a la vez (Gens4All, solo con `PROFILE=gens4all_ct`: `-DG4A_PEDALS`; el residente no cambia,
+  Pedales (esquema del usuario, 2026-12-02): acelerador = B, freno = A, los dos a la vez = C (Gens4All, solo con `PROFILE=gens4all_ct`: `-DG4A_PEDALS`; el residente no cambia,
   NesterDC sigue igual): ✅ en placa 2026-12-02. Pulsar START deprisa juntaba los pulsos de 30 lecturas en un START
-  largo y Gens4All volvía a la lista: el residente corta el pulso anterior al pulsar de nuevo (subido 2026-12-02, sin probar).
+  largo y Gens4All volvía a la lista: el residente corta el pulso anterior al pulsar de nuevo (subido 2026-12-02, sin probar). Batman & Robin pasado de
+  la lista de coches a la top (en la copia de ROMs de WSL, `userroms/roms/top`).
   Sonic no rueda con el volante girado: es del juego (Sonic 1 no rueda con izquierda/derecha pulsadas, igual en Mega Drive).
   **Ojo para otros ports de homebrew con ensamblador SH4 propio o mucha geometría (`opb_overflow_count`).** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
   Dreamcast-Talk, que corta a los bots) y el disco de Gens4Dreams están en `megadrive/` de la carpeta del usuario.
