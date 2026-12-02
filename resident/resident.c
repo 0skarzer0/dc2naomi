@@ -1255,10 +1255,12 @@ static void pad_state(u32 port, u16 *buttons, u8 *rtrig, u8 *ltrig, u8 *joyx, u8
                 if (fwd || back) start_used = 1;
                 if (x > 140) { b |= DC_START | DC_RIGHT; start_used = 1; }   /* the program's ROM-menu combo */
                 if (x < 116) start_used = 1;
-                start_frames = 1;
+                /* START held on its own for ~1 s (2026-12-02): sent from then on while held, and no pulse on release
+                   (Gens4All: START held goes back to the game list) */
+                if (++start_frames > HOP_WINDOW && !start_used) b |= DC_START;
                 acc = rtr; brk = ltr;
             } else {
-                if (start_frames && !start_used) start_pulse = 30;
+                if (start_frames && start_frames <= HOP_WINDOW && !start_used) start_pulse = 30;
                 start_frames = 0;
                 start_used = 0;
                 if (acc > 64) b |= DC_A;

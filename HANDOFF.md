@@ -281,7 +281,10 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   `docs/plan.md` de gens4all-naomi. Imagen nueva subida a la .251 con el mismo nombre
   (2026-12-01): en placa ya salen fondos y cursor. Luego, sprites tapados bajo planos con muchas filas de raster (Sonic
   bajo el lago): la KOS 2.2 no deja bins de reserva en el PVR (`opb_overflow_count` = 0) y el PVR tira lo último; Flycast
-  no lo emula. Gens4All pide 2 y START 2 s vuelve a la lista (no hay stick para su menú); subido, **sin probar en placa**.
+  no lo emula. Gens4All pide 2: ✅ en placa (2026-12-02, Sonic se ve). START largo: el mapa `nes` solo manda
+  START al soltarlo, así que el residente ahora lo manda mientras se mantiene, tras ~1 s solo (sin pulso al soltar), y
+  Gens4All vuelve a la lista tras otro segundo (2026-12-02, subido, **sin probar en placa**; NesterDC no lo usa).
+  Sonic no rueda con el volante girado: es del juego (Sonic 1 no rueda con izquierda/derecha pulsadas, igual en Mega Drive).
   **Ojo para otros ports de homebrew con ensamblador SH4 propio o mucha geometría (`opb_overflow_count`).** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
   Dreamcast-Talk, que corta a los bots) y el disco de Gens4Dreams están en `megadrive/` de la carpeta del usuario.
 - Ideas del usuario: un aviso visible de "guardado"; vibración → force feedback.

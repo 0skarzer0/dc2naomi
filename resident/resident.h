@@ -64,7 +64,8 @@
 #define DIMM_PAD_NES    10            /* NesterDC (2026-11-20, the user's scheme): START = START while held (but not when it
                                          is used as a shift), wheel = d-pad left/right at the ends (and the analog stick),
                                          gas = A, brake = B, lever forward/back = d-pad up/down; with START held: gas = X,
-                                         brake = Y, lever forward = L trigger, lever back = R trigger */
+                                         brake = Y, lever forward = L trigger, lever back = R trigger. START held on its
+                                         own for ~1 s: sent while held, no pulse on release (2026-12-02) */
 #define DIMM_PAD_FZX    11            /* F-Zero X (fzerox-naomi, 2026-11-27, the user's scheme; the port turns the Dreamcast pad
                                          into the N64 one: A = A, B = B, X = C-down, Y = C-up, C = C-right, L/R triggers =
                                          Z/R): START sent on release, only if nothing else was used while held; lever back
