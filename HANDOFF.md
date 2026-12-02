@@ -293,6 +293,28 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   **Ojo para otros ports de homebrew con ensamblador SH4 propio o mucha geometría (`opb_overflow_count`).** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
   Dreamcast-Talk, que corta a los bots) y el disco de Gens4Dreams están en `megadrive/` de la carpeta del usuario.
 - Ideas del usuario: un aviso visible de "guardado"; vibración → force feedback.
+- **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
+  [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
+  - **Wave Race 64**, de [LLONSIT/Wave-Race-64](https://github.com/LLONSIT/Wave-Race-64) (proyecto principal), con el fork
+    [aldotoa/Wave-Race-64](https://github.com/aldotoa/Wave-Race-64): 89 % de funciones pero **solo 55 % de bytes en C**
+    (2026-11-24). Faltan física, IA y síntesis de audio, y su "port de macOS" son solo unos stubs de libultra, sin
+    dibujado ni sonido. Retomarlo cuando llegue al 100 %: mueble del Crazy Taxi, reutilizando el renderer F3DEX2 → PVR,
+    el sonido y libultra de `fzerox-naomi`.
+  - **Beetle Adventure Racing**, de [synamaxmusic/bar-decomp](https://github.com/synamaxmusic/bar-decomp): mismo camino;
+    falta medir cuánto tiene en C.
+  - **Star Fox 64**, de [jnmartin84/sf64-dc](https://github.com/jnmartin84/sf64-dc), y **Ocarina of Time**, de
+    [jnmartin84/oot-dc](https://github.com/jnmartin84/oot-dc): ya tienen versión de Dreamcast, del mismo autor que la
+    de Mario Kart 64 (receta 15). Son los más fáciles; Star Fox 64 sería para el mueble de palancas.
+  - **Super Hang-On Ultimate**, de [chaotix359/Super-Hang-On-Ultimate](https://github.com/chaotix359/Super-Hang-On-Ultimate):
+    es una recompilación estática, no una descompilación. Traduce el 68000 a C con un handler de Musashi por
+    instrucción y emula la placa de Out Run: dos 68000, Z80, YM2151 (Nuked-OPM, demasiado pesado para el SH-4) y
+    SegaPCM. Usa el set `shangon` sin cifrar, que evita el bloqueo del FD1094 de `mame4all-naomi`. Plan: compilar
+    su versión de Linux con el ROM (no está en la carpeta del usuario), quedarse solo con el núcleo arcade (sin el
+    modo Mega Drive ni el lanzador), poner un YM2151 ligero, dibujar la imagen con el PVR como en Super Sprint y,
+    si no llega, generar C directo sin Musashi. El usuario lo dejó para más adelante.
+  - **Descartado:** Ridge Racer 64, de [jvicu2001/rr64-decomp](https://github.com/jvicu2001/rr64-decomp): no tiene ningún
+    `.c`, solo la configuración de splat, y está parado desde 2025-07. Tampoco merece la pena portar las
+    descompilaciones de juegos de Dreamcast (dc2naomi ya ejecuta sus discos).
 - `app/loader.bin` tampoco lleva los arreglos del 2026-11-26 (MIE que se quedaba en fetch con una respuesta corta, y la
   tarjeta vacía como la de una VMU real): los juegos convertidos con el programa los tendrán al reconstruirlo (receta 1).
   Las imágenes de Sega Rally 2 DX / European ya los llevan (hechas con `build.sh`).
