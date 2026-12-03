@@ -826,6 +826,23 @@ GAMES["fzerox"] = {
 }
 GAMES["fzerox_dbg"] = dict(GAMES["fzerox"], title="F-ZERO X DBG", flags=0x9C0C)  # + DIAG and CONSOLE
 
+# Ridge Racer (PlayStation, J, SLPS-00001) by rr-naomi (https://github.com/0skarzer0/rr-naomi, build_rr.sh): the C of
+# kazuyette's rr-decomp compiled for the SH-4, the PsyQ libraries on KallistiOS 9926b70a + NAOMI_HOST. The disc holds
+# IP.BIN, 1ST_READ.BIN, PSX.EXE (the game's data is taken from it at boot) and DATA.ISO (the data track's files).
+GAMES["rr"] = {
+    "title": "RIDGE RACER",
+    "pads": "wheel",
+    "region": 1,
+    "language": 1,
+    "layout": "rebuild",
+    "rock_ridge": True,
+    "volume": "RIDGERACER",
+    "flags": 0x9404,      # as fzerox: NO_UBC, GD DMA reads in one call, no IP.BIN bootstrap, emulated VMU
+    "hook_pc": [],
+    "groups": [],
+}
+GAMES["rr_dbg"] = dict(GAMES["rr"], title="RIDGE RACER DBG", flags=0x9C0C)  # + DIAG and CONSOLE
+
 # Virtua Racing Deluxe (32X, USA) by vr32x-naomi (https://github.com/0skarzer0/vr32x-naomi, build_vr.sh): the core of
 # PokaMilkTea's VirtuaRacingDeluxeEnhanced (PicoDrive + the race's 3D rewritten in C) on KallistiOS 9926b70a +
 # NAOMI_HOST (the dkr-naomi patch). The disc holds IP.BIN, 1ST_READ.BIN and the user's ROM (VR.32X), which the program

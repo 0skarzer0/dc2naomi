@@ -298,9 +298,10 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 - Ideas del usuario: un aviso visible de "guardado"; vibración → force feedback.
 - **Ridge Racer (PS1, descompilación completa de kazuyette):** repo aparte [rr-naomi](https://github.com/0skarzer0/rr-naomi)
   (`C:\GitHub\rr-naomi`), empezado el 2026-12-03. Disco del usuario en `ridgeracer/` de su carpeta (SLPS-00001,
-  `PSX.EXE` comprobado; música en 12 pistas `.ape`). Hecho: los 407 ficheros del juego compilan para el SH-4 y los
-  datos y punteros ya se colocan (`build_rr.sh`). Falta la capa PsyQ sobre KallistiOS (125 funciones), la música y
-  la imagen. Plan y diario: `rr-naomi/docs/plan.md`. Nada probado aún, ni en Flycast.
+  `PSX.EXE` comprobado; música en 12 pistas `.ape`). **En Flycast (2026-12-03) llega al título y a la demo en 3D**
+  con el perfil `rr` (`tools/games.py`, mapa `wheel`; `rr_dbg` saca la pantalla de DIAG cada pocos segundos, no es un
+  cuelgue). `D2N=… bash build_rr.sh DISCO` hace la imagen. Falta: sonido y música, mando, colores, y la placa (no
+  probado). Plan y diario: `rr-naomi/docs/plan.md`.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
   - **Wave Race 64**, de [LLONSIT/Wave-Race-64](https://github.com/LLONSIT/Wave-Race-64) (proyecto principal), con el fork
