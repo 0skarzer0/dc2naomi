@@ -218,3 +218,13 @@ En las dos el `0WINCEOS.BIN` y el `TITLE.DLL` son idénticos; 30 FPS fijos de se
   mientras no haya partida, también con el disco original en modo Dreamcast: es normal.
 - Las fechas de los archivos salen como 1952: la hora que da el residente a la VMU (BLOCKREAD del reloj) no la
   entiende CE igual que un juego Katana; sin arreglar (solo afecta a la fecha mostrada).
+
+## Probados en placa y limpieza (2026-12-03)
+
+El usuario probó en la .251 los tres (`dc-sega_rally2_dc2naomi`, `dc-sr2dx_dc2naomi`, `dc-sr2eu_dc2naomi`):
+"funcionan genial los 3". Queda confirmado también el corte de mandos de DX / European (MIE en el residente).
+A petición suya solo quedan esas imágenes de la .251: se borraron las copias del PC (`rally/dc-sr2*`,
+`sega_rally2_dc2naomi.*`, la de diagnóstico `sr2diag_dc2naomi.bin.gz` y los WAV a 22 kHz `rally/sr2_wav22`, a la
+papelera), los directorios de pruebas de WSL (`/root/fcsr2`, `build/sr2dx`, `build/sr2eu`) y `/boot/roms/_test` de la
+.251. Siguen en el PC los discos de PITITO (`rally/SR2_DX_*_PITITO_ES [GDI]`): para rehacer DX/European hay que volver
+a sacar los WAV a 22 kHz con `tools/wavhalf.py`.

@@ -203,8 +203,8 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 | Yu Suzuki GW Vol. 1 `ysgw` y un juego por imagen (`outrun`, `hangon`, `powerdrift`, `afterburner2`, `spaceharrier`) | ✅ los cinco sueltos probados (Power Drift sin petardeo; After Burner II con mapa `ab2`) | Crazy Taxi |
 | Daytona USA 2001 `daytona5` | ✅ con VMU (imagen hecha a mano; el programa aún no lo soporta) | Crazy Taxi |
 | F355 `f355b`, 18 Wheeler `18wheeler2` | ✅ terminados, con VMU | Crazy Taxi |
-| Sega Rally 2 (Windows CE) `sr2` | ✅ con VMU y modo de 30 FPS (sin música de carreras: CD-DA) | Crazy Taxi |
-| Sega Rally 2 DX / DX European (trad. PITITO, disco JP) `sr2dx` / `sr2eu` | **en placa (2026-11-26): guarda en la VMU** (tras arreglar la tarjeta vacía) y el corte de mandos está arreglado (MIE en el residente; probado en placa a mano, falta confirmarlo jugando un rato con la imagen nueva). Músicas de menú a 22 kHz. `dc-sr2dx_dc2naomi` y `dc-sr2eu_dc2naomi` (.bin.gz + .vmu) en la .251 con su fila del CSV | Crazy Taxi |
+| Sega Rally 2 (Windows CE) `sr2` | ✅ con VMU y modo de 30 FPS (sin música de carreras: CD-DA); el usuario lo volvió a probar el 2026-12-03: "funciona genial" | Crazy Taxi |
+| Sega Rally 2 DX / DX European (trad. PITITO, disco JP) `sr2dx` / `sr2eu` | ✅ funcionan en placa (el usuario, 2026-12-03: "funcionan genial"), con VMU y mandos sin cortes. Músicas de menú a 22 kHz. `dc-sr2dx_dc2naomi` y `dc-sr2eu_dc2naomi` (.bin.gz + .vmu) en la .251 con su fila del CSV: son las únicas copias de las imágenes ([historial](docs/historial/sega-rally-2-wince.md)) | Crazy Taxi |
 | Test Drive 6 | ✅ llega al menú (`read_chunk` 4, mandos `wheelud`) | Crazy Taxi |
 | MSR v2, Test Drive Le Mans, Wacky Races (otros programas) | ✅ funcionan (confirmado por el usuario el 2026-11-25) | Crazy Taxi |
 | SF Rush 2049 | ✅ funciona en placa (el usuario: "funciona perfectamente", 2026-12-03) tras parchear la suma de la BIOS; VMU con la partida desbloqueada `ACE` ([historial](docs/historial/juegos-katana.md#rush-2049-la-suma-de-la-bios-2026-12-03)) | Crazy Taxi |
