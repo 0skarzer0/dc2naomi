@@ -293,6 +293,11 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   **Ojo para otros ports de homebrew con ensamblador SH4 propio o mucha geometría (`opb_overflow_count`).** Los paquetes (del hilo "Gens4All with Z80 Emulation" de
   Dreamcast-Talk, que corta a los bots) y el disco de Gens4Dreams están en `megadrive/` de la carpeta del usuario.
 - Ideas del usuario: un aviso visible de "guardado"; vibración → force feedback.
+- **Ridge Racer (PS1, descompilación completa de kazuyette):** repo aparte [rr-naomi](https://github.com/0skarzer0/rr-naomi)
+  (`C:\GitHub\rr-naomi`), empezado el 2026-12-03. Disco del usuario en `ridgeracer/` de su carpeta (SLPS-00001,
+  `PSX.EXE` comprobado; música en 12 pistas `.ape`). Hecho: los 407 ficheros del juego compilan para el SH-4 y los
+  datos y punteros ya se colocan (`build_rr.sh`). Falta la capa PsyQ sobre KallistiOS (125 funciones), la música y
+  la imagen. Plan y diario: `rr-naomi/docs/plan.md`. Nada probado aún, ni en Flycast.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
   - **Wave Race 64**, de [LLONSIT/Wave-Race-64](https://github.com/LLONSIT/Wave-Race-64) (proyecto principal), con el fork
