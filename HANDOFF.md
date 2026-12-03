@@ -303,12 +303,15 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   del juego, que solo gira ±25), con el perfil `rr` (`tools/games.py`, mapa `wheel`; `rr_dbg` saca la pantalla de
   DIAG cada pocos segundos, no es un cuelgue). `D2N=… bash build_rr.sh DISCO` hace la imagen (con `FFMPEG=` para
   la música: las pistas a `MUSIC.BIN`, 54 MB, en la imagen y nunca en un repo). **En placa (2026-12-03,
-  `dc-rr_dc2naomict` en la .251):** se juega (el usuario: "ya funciona", cuelgue del semáforo arreglado); con el GTE
-  por software afinado (`gte_fast.c`) va a **24-30 cuadros/s** (empezó a ~10). Efectos (voces de libsnd en canales de
-  la AICA, banco en la RAM de sonido por encima de 2 MB) y música (pistas del CD en IMA ADPCM, stream de KallistiOS
-  como en vr32x) hechos sin el usuario: el registro de la placa dice que suenan (0 cortes), **nadie lo ha oído aún**.
-  La imagen pesa 48 MB comprimida (28 s de envío). Lectura en directo: `live.py 10.0.0.4 <_naomi_live de rr.elf>`.
-  Falta: escuchar el sonido, 30 cuadros fijos, colores (pantalla gigante en magenta). Plan y diario:
+  `dc-rr_dc2naomict` en la .251):** se juega (el usuario: "ya funciona"), con efectos y música (el usuario: "la
+  música funciona perfectamente"). **30 cuadros/s fijos en carrera** (empezó a ~10): GTE por software afinado
+  (`gte_fast.c`) y, sobre todo, las caras cercanas dibujadas enteras con la perspectiva de la PowerVR en lugar de la
+  subdivisión del juego (`rr_subdiv`; todo en la lista translúcida en el orden de la OT, sin prueba de profundidad).
+  Mapa `wheelud` (elección del usuario): palanca = arriba/abajo (marchas), START + palanca = B/A. Contador de fps
+  arriba a la derecha. La imagen pesa 48 MB comprimida (28 s de envío). Lectura en directo: `live.py 10.0.0.4
+  <_naomi_live de rr.elf>`. **Ojo al medir velocidad:** la caché de instrucciones (8 KB) mueve los tiempos hasta 6 ms
+  según dónde caiga el código; el grupo caliente va ahora en un sitio fijo (`build_rr.sh`). Falta: que el usuario vea
+  las texturas con perspectiva y las marchas, colores (pantalla gigante en magenta). Plan y diario:
   `rr-naomi/docs/plan.md`.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
