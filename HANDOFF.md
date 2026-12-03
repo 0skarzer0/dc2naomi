@@ -301,8 +301,11 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   `PSX.EXE` comprobado; música en 12 pistas `.ape`). **En Flycast (2026-12-03) se juega**: título, demo, menú y
   carrera con volante y pedales (neGcon hecho del mando que da el residente; el volante se escala a la sensibilidad
   del juego, que solo gira ±25), con el perfil `rr` (`tools/games.py`, mapa `wheel`; `rr_dbg` saca la pantalla de
-  DIAG cada pocos segundos, no es un cuelgue). `D2N=… bash build_rr.sh DISCO` hace la imagen. Falta: sonido y
-  música, colores (pantalla gigante en magenta) y la placa (no probado). Plan y diario: `rr-naomi/docs/plan.md`.
+  DIAG cada pocos segundos, no es un cuelgue). `D2N=… bash build_rr.sh DISCO` hace la imagen. **En placa
+  (2026-12-03, `dc-rr_dc2naomict` en la .251):** arranca pero va a ~10 cuadros/s (de 30; el tiempo se va en el GTE
+  por software) y sin sonido; el cuelgue al ponerse verde el semáforo está arreglado (`acf492c`, sin probar aún en
+  placa). Lectura en directo: `live.py 10.0.0.4 <_naomi_live de rr.elf>`. Falta: velocidad, sonido y música,
+  colores (pantalla gigante en magenta). Plan y diario: `rr-naomi/docs/plan.md`.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
   - **Wave Race 64**, de [LLONSIT/Wave-Race-64](https://github.com/LLONSIT/Wave-Race-64) (proyecto principal), con el fork
