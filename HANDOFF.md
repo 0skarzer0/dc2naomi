@@ -301,11 +301,15 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   `PSX.EXE` comprobado; música en 12 pistas `.ape`). **En Flycast (2026-12-03) se juega**: título, demo, menú y
   carrera con volante y pedales (neGcon hecho del mando que da el residente; el volante se escala a la sensibilidad
   del juego, que solo gira ±25), con el perfil `rr` (`tools/games.py`, mapa `wheel`; `rr_dbg` saca la pantalla de
-  DIAG cada pocos segundos, no es un cuelgue). `D2N=… bash build_rr.sh DISCO` hace la imagen. **En placa
-  (2026-12-03, `dc-rr_dc2naomict` en la .251):** arranca pero va a ~10 cuadros/s (de 30; el tiempo se va en el GTE
-  por software) y sin sonido; el cuelgue al ponerse verde el semáforo está arreglado (`acf492c`, sin probar aún en
-  placa). Lectura en directo: `live.py 10.0.0.4 <_naomi_live de rr.elf>`. Falta: velocidad, sonido y música,
-  colores (pantalla gigante en magenta). Plan y diario: `rr-naomi/docs/plan.md`.
+  DIAG cada pocos segundos, no es un cuelgue). `D2N=… bash build_rr.sh DISCO` hace la imagen (con `FFMPEG=` para
+  la música: las pistas a `MUSIC.BIN`, 54 MB, en la imagen y nunca en un repo). **En placa (2026-12-03,
+  `dc-rr_dc2naomict` en la .251):** se juega (el usuario: "ya funciona", cuelgue del semáforo arreglado); con el GTE
+  por software afinado (`gte_fast.c`) va a **24-30 cuadros/s** (empezó a ~10). Efectos (voces de libsnd en canales de
+  la AICA, banco en la RAM de sonido por encima de 2 MB) y música (pistas del CD en IMA ADPCM, stream de KallistiOS
+  como en vr32x) hechos sin el usuario: el registro de la placa dice que suenan (0 cortes), **nadie lo ha oído aún**.
+  La imagen pesa 48 MB comprimida (28 s de envío). Lectura en directo: `live.py 10.0.0.4 <_naomi_live de rr.elf>`.
+  Falta: escuchar el sonido, 30 cuadros fijos, colores (pantalla gigante en magenta). Plan y diario:
+  `rr-naomi/docs/plan.md`.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
   - **Wave Race 64**, de [LLONSIT/Wave-Race-64](https://github.com/LLONSIT/Wave-Race-64) (proyecto principal), con el fork
