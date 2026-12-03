@@ -453,8 +453,9 @@ Hay una segunda suma igual que, si falla, corrompe a propósito una palabra de l
 en carrera). Arreglo: `findpatch.py` las busca (`mov #-116,Rn ; shll16 ; shll8` para 0x8c000000 y bucles
 `mov.w @Rm+ ; dt`) y el perfil automático pone `rts ; mov #0,r0` en su entrada (0x8c072690 y 0x8c0727c8 en Rush).
 En Flycast, con el parche, START entra en SELECT TRACK y el cursor baja. La imagen de la .251 se parcheó con
-`tools/addpatch.py` (la vieja, `dc-rush2049_dc2naomict.bin.gz.bak` en `/boot/roms`). La otra copia (`rush2049_9`)
-necesita lo mismo. Sin probar en placa todavía.
+`tools/addpatch.py` (la vieja, `dc-rush2049_dc2naomict.bin.gz.bak` en `/boot/roms`). **Probado en placa: "funciona
+perfectamente"** (el usuario, 2026-12-03). La VMU lleva la partida desbloqueada de antes (jugador `ACE`) y un jugador
+nuevo del usuario. La copia de 9 canciones (`rush2049_9`) se borró del PC a petición del usuario (no estaba en ninguna Pi).
 
 Cómo se encontró: la entrada del menú (0x8c08b914, lee los botones de 0x8c12c1b4) solo mueve el cursor si
 `0x8c0cfe00` = 1; comparar la RAM de Flycast en modo Dreamcast (con BIOS) con la nuestra en el menú dio esa y
