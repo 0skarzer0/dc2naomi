@@ -442,6 +442,24 @@ como X (`tools/flycast` sin mapa de pedales; `tools/flycast/img_setpad.py IMAGEN
 Flycast (la demo, ~48): el juego dibuja (muestras de PC en su código de texto y del TA), sin llamadas al GD. Sin
 resolver; mirar en placa.
 
+### Rush 2049: la suma de la BIOS (2026-12-03)
+
+Causa del menú lento y sordo: la función que lo prepara (en 1ST_READ) termina llamando a una suma de comprobación del
+código que la BIOS de Dreamcast deja en RAM (medias palabras de 0x8c0010f0 a 0x8c003238, en cuatro tramos; parte de
+0xfff937d1 y debe dar 0). En la NAOMI ahí está nuestro residente, la suma no da 0 y el juego borra su marca de "menú
+preparado", así que en cada frame vuelve a prepararlo: no arranca la música (CDDA 19 sin pedir), el cursor vuelve a su
+sitio y el bucle va lentísimo. Por eso los mandos sí llegaban (registros por puerto y flancos bien) pero nada se movía.
+Hay una segunda suma igual que, si falla, corrompe a propósito una palabra de la pila (posible cuelgue más adelante,
+en carrera). Arreglo: `findpatch.py` las busca (`mov #-116,Rn ; shll16 ; shll8` para 0x8c000000 y bucles
+`mov.w @Rm+ ; dt`) y el perfil automático pone `rts ; mov #0,r0` en su entrada (0x8c072690 y 0x8c0727c8 en Rush).
+En Flycast, con el parche, START entra en SELECT TRACK y el cursor baja. La imagen de la .251 se parcheó con
+`tools/addpatch.py` (la vieja, `dc-rush2049_dc2naomict.bin.gz.bak` en `/boot/roms`). La otra copia (`rush2049_9`)
+necesita lo mismo. Sin probar en placa todavía.
+
+Cómo se encontró: la entrada del menú (0x8c08b914, lee los botones de 0x8c12c1b4) solo mueve el cursor si
+`0x8c0cfe00` = 1; comparar la RAM de Flycast en modo Dreamcast (con BIOS) con la nuestra en el menú dio esa y
+`0x8c0bad4c` (pista de CDDA sonando: 19 frente a −1) como únicas diferencias estables.
+
 **Vigilante de la VMU:** en la .60 seguía uno de TD6 corriendo bajo Rush (el `stop` solo mata el PID del fichero de
 estado). Ahora cada vigilante sale si el fichero de estado ya no lleva su PID. Instalado en la .250 (copia
 `dc2naomi_vmu.py.bak_20261119`); falta la .60.

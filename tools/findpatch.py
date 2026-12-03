@@ -149,6 +149,28 @@ def analyze(ip, b, print=lambda *a, **k: None):
                     res["texdma"].append(la)
                     print("    (0x%08X, 4, TEXPATH),   # loaded at 0x%08X" % (la, BASE + j))
                     break
+
+    # checksum of the Dreamcast BIOS code in RAM (0x8c000000 built as mov #-116,Rn; shll16; shll8, then loops of
+    # mov.w @Rm+ ; dt ; add/sub into r0): 0 means a real BIOS. Our resident lives there instead, so the sum is never
+    # 0: SF Rush 2049 then redid its menu set-up every frame (slow, no music, no answer to the controls).
+    # Patched to rts ; mov #0,r0 at the start of the function (an address some literal points to: it is called).
+    print("# BIOS checksum (-> rts ; mov #0,r0)")
+    res["biossum"] = []
+    words = {u32(b, i) for i in range(0, n - 3, 4)}
+    for i in range(0, n - 1, 2):
+        op = u16(b, i)
+        if op & 0xF0FF != 0xE08C:                                      # mov #-116,Rn
+            continue
+        rn = (op >> 8) & 15
+        nxt = [u16(b, i + 2 * k) for k in range(1, 8) if i + 2 * k < n - 1]
+        if (0x4028 | rn << 8) not in nxt or (0x4018 | rn << 8) not in nxt:   # shll16 Rn ; shll8 Rn
+            continue
+        body = [u16(b, i + 2 * k) for k in range(1, 40) if i + 2 * k < n - 1]
+        loop = any(x & 0xF00F == 0x6005 and y & 0xF0FF == 0x4010 for x, y in zip(body, body[1:]))  # mov.w @Rm+ ; dt
+        if loop and 0x000B in body and BASE + i in words:
+            res["biossum"].append(BASE + i)
+            print("    (0x%08X, 2, 0x000B), (0x%08X, 2, mov_imm0(0)),   # BIOS checksum -> rts ; mov #0,r0"
+                  % (BASE + i, BASE + i + 2))
     return res
 
 

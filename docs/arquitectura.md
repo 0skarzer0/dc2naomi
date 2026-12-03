@@ -118,7 +118,10 @@ Herramientas en `tools/` (necesitan `sh-elf-objdump`):
    que va seguida de `mov.l r0,@(4,base)` (`SB_MDSTAR`) y de escribir 1 en `@(24,base)` (`SB_MDST`), con
    `base = 0xa05f6c00` guardado en `struct+0x10f4`. Se parchea **el literal** que contiene la función.
 3. **G1**: entradas `0xa05f7484/90/94/a0/b4` en tablas de init → a `RES_SCRATCH`.
-4. Si el juego carga otros programas, añade sus direcciones de entrada a `hook_pc` y un grupo por programa.
+4. **Suma de la BIOS**: una función que monta `0x8c000000` (`mov #-116,Rn ; shll16 ; shll8`) y suma medias
+   palabras de esa zona (`mov.w @Rm+ ; dt`): con el residente nunca da lo que espera → `rts ; mov #0,r0` en su
+   entrada (SF Rush 2049; `findpatch.py` la encuentra).
+5. Si el juego carga otros programas, añade sus direcciones de entrada a `hook_pc` y un grupo por programa.
 
 ## Notas de hardware (aprendidas en otros ports)
 

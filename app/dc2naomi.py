@@ -109,6 +109,8 @@ def auto_profile(ip, first_read, info, pads):
         p.append((addr, 2, games.mov_imm0(reg)))
     for addr in r["aica"]:
         p.append((addr, 2, games.mov_imm0(0)))
+    for addr in r["biossum"]:                   # BIOS checksum -> rts ; mov #0,r0 (findpatch.py)
+        p += [(addr, 2, 0x000B), (addr + 2, 2, games.mov_imm0(0))]
     if r["hook"]:
         p.append((r["hook"][0], 4, games.HOOK))
     else:
@@ -159,6 +161,8 @@ def other_programs(disc, ip):
             continue
         p = [(a, 2, games.mov_imm0(reg)) for a, reg in r["cable"]]
         p += [(a, 2, games.mov_imm0(0)) for a in r["aica"]]
+        for a in r["biossum"]:
+            p += [(a, 2, 0x000B), (a + 2, 2, games.mov_imm0(0))]
         p.append((r["hook"][0], 4, games.HOOK))
         out.append({"file": path, "base": 0x8C010000, "patches": p})
     return out

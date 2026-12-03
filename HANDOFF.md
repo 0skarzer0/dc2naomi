@@ -173,7 +173,9 @@ audio `cdfl` aún se lee como silencio (`chd.py`), así que de momento solo `.cd
 bfont necesita además `DIMM_BFONT` (0x200000).
 
 **17. Un juego Katana desconocido:** `findpatch.analyze()` (lo usa el programa) da parches de IP.BIN, cable (PDTRA y
-AICA), gancho de maple y tiempos G1; coincide con todos los perfiles hechos a mano. Método manual y detalles en
+AICA), gancho de maple, tiempos G1 y sumas de comprobación de la BIOS en RAM (a `rts ; mov #0,r0`: con el residente
+nunca dan lo esperado; Rush 2049 rehacía su menú en cada frame); coincide con todos los perfiles hechos a mano. Para
+meter un parche en una imagen ya hecha: `tools/addpatch.py`. Método manual y detalles en
 [docs/arquitectura.md](docs/arquitectura.md) ("Cómo encontrar los parches"). Juegos con Windows CE (`0WINCEOS.BIN`):
 solo Sega Rally 2 ([historial/sega-rally-2-wince.md](docs/historial/sega-rally-2-wince.md)); el programa los rechaza.
 Un parche VGA de la comunidad puede traer fallos propios (`lb2fe`: posición vertical del modo 320×240).
@@ -205,7 +207,7 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 | Sega Rally 2 DX / DX European (trad. PITITO, disco JP) `sr2dx` / `sr2eu` | **en placa (2026-11-26): guarda en la VMU** (tras arreglar la tarjeta vacía) y el corte de mandos está arreglado (MIE en el residente; probado en placa a mano, falta confirmarlo jugando un rato con la imagen nueva). Músicas de menú a 22 kHz. `dc-sr2dx_dc2naomi` y `dc-sr2eu_dc2naomi` (.bin.gz + .vmu) en la .251 con su fila del CSV | Crazy Taxi |
 | Test Drive 6 | ✅ llega al menú (`read_chunk` 4, mandos `wheelud`) | Crazy Taxi |
 | MSR v2, Test Drive Le Mans, Wacky Races (otros programas) | ✅ funcionan (confirmado por el usuario el 2026-11-25) | Crazy Taxi |
-| SF Rush 2049 | ❌ menú lento tras START, sin resolver | Crazy Taxi |
+| SF Rush 2049 | 🟡 menú arreglado (suma de la BIOS, 2026-12-03): responde en Flycast; la .251 ya lleva la imagen con el parche, falta probarla en placa ([historial](docs/historial/juegos-katana.md#rush-2049-la-suma-de-la-bios-2026-12-03)) | Crazy Taxi |
 | Airline Pilots (NAOMI original) | CAUTION 51: ponerlo a 1 PLAYER(S) en el test; mandos pendientes | Crazy Taxi |
 | Mario Kart 64 (homebrew) `mk64` | ✅ funciona; la última imagen (palanca = salto) está subida. Ritmo de imagen arreglado (tirones en carrera del 3,8 % al 0 %, el usuario: "funciona perfecta") y mandos nuevos (freno = B; START + freno = L; acelerador + START = stick abajo): ROM principal desde el 2026-11-26, la anterior en `/boot/roms/_test/`: [docs/juegos/mario-kart-64.md](docs/juegos/mario-kart-64.md) | Crazy Taxi |
 | Mario Kart 64 en español (homebrew) `mk64es` | ✅ funciona en placa (el usuario: "funciona perfecto", 2026-11-26). Traducción de blade133bo: `ESPATCH=… build_mk64.sh` + `mk64_es.py`; misma base que `mk64`. ROM aparte `dc-mk64es_dc2naomict.bin.gz`: [historial/homebrew-kallistios.md](docs/historial/homebrew-kallistios.md) | Crazy Taxi |
@@ -231,7 +233,8 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 ## Pendiente
 
 - Confirmar en placa: SPF2X rehecha, NesterDC corregido.
-- Rush 2049 (menú lento), mandos de Airline Pilots.
+- Rush 2049: probar en placa el menú y una carrera con la imagen nueva de la .251 (la anterior está al lado como
+  `.bak`); mandos de Airline Pilots.
 - Si otra imagen vieja de la .250 se cuelga como SPF2X: `newloader.py` (dcop_es, kof02, motw, rcotton_en, sf3ts,
   soulcal, ysgw, buzz_es, ikaruga, ssf2x_en, toystory2_es llevan cargadores anteriores).
 - Restos en las Pi sin decidir: fila huérfana `h-daytona3_dc2naomi.bin.gz` en el CSV de la .251; `kof02_dc2naomi.vmu`
