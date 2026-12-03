@@ -772,14 +772,15 @@ GAMES["mk64"] = {
     "layout": "rebuild",
     "rock_ridge": True,   # lower-case and long names
     "volume": "MARIOKART64",
-    "flags": 0x1404,      # no user break, GD DMA reads in one call, no IP.BIN bootstrap
+    "flags": 0x9404,      # no user break, GD DMA reads in one call, no IP.BIN bootstrap, emulated VMU
+                          # (2026-12-03: options and records in /vmu/a1/mk64.rec, ghosts as Pak files)
     "hook_pc": [],
     "groups": [],
 }
 
 # The same with CONSOLE=1: the game's own printf drawn on the screen as text. Its loader prints the
 # asset it is reading and a progress bar, and KallistiOS prints its init, so a hang says where it is.
-GAMES["mk64_dbg"] = dict(GAMES["mk64"], title="MARIO KART 64 DBG", flags=0x1C0C)  # + DIAG: restores the loader's 31 kHz timings
+GAMES["mk64_dbg"] = dict(GAMES["mk64"], title="MARIO KART 64 DBG", flags=0x9C0C)  # + DIAG: restores the loader's 31 kHz timings
 
 # In Spanish: the same game built from the ROM with blade133bo's patch (ESPATCH=... homebrew/mk64/build_mk64.sh,
 # the text moved into the source by homebrew/mk64/mk64_es.py).

@@ -151,3 +151,16 @@ Esquema del usuario, en el residente (`DIMM_PAD_MK64`) y en el parche del juego:
   EXTRA debajo de 150cc y el título pasa a la versión de "todo conseguido".
 - Probado en Flycast en inglés y en español. En la Pi solo está el español (`dc-mk64es_dc2naomict.bin.gz`; el inglés
   se borró el 2026-12-02 a petición del usuario); la anterior, en `/root/dc-mk64es_dc2naomict.bin.gz.antes-extra-2026-12-03`.
+
+## Partidas en la VMU (2026-12-03)
+
+- El port guarda en la VMU: lo que en el N64 iba a la EEPROM (opciones y récords de contrarreloj) en el archivo
+  `mk64.rec` (`/vmu/a1/`, dos segundos después de cada cambio, `src/os/ultra_reimpl.c`), y los fantasmas como archivos
+  de Controller Pak (`src/vmu.c`). Hasta ahora no había VMU: el perfil no llevaba `0x8000`.
+- Perfiles `mk64` / `mk64_dbg` (y `mk64es`, que hereda): `flags` `0x9404` / `0x9C0C` (+ `DIMM_VMU`), como F-Zero X.
+- Flycast: al arrancar, el juego crea `mk64.rec` en la VMU emulada (en RAM, `0x8de00000`).
+- Placa (.251): `dc2naomi_send.py` manda la imagen con `dc-mk64es_dc2naomict.vmu` y el vigilante la sigue; a los
+  40 s del arranque guardó los 6 bloques de `mk64.rec` en el fichero (`/var/log/dc2naomi_vmu.log`). Falta que el
+  usuario compruebe jugando que un récord o una opción siguen ahí tras volver a cargar el juego.
+- Si se apaga el mueble justo después de guardar, ese guardado puede perderse: el vigilante tarda unos 2 s por bloque
+  en pasarlo al fichero (`wipi/README.md`).
