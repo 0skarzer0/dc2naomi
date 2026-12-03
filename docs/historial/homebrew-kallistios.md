@@ -356,6 +356,7 @@ reutiliza el KOS ya hecho; solo necesita zlib y libkmg de kos-ports).
   pulsado: acelerador = X, freno = Y, palanca = L/R). `240p_dbg` = `0x9C0C`.
 - **Flycast:** menú principal ("VGA 480p" abajo), submenús con el acelerador y PLUGE dibujado.
 - **.251:** `dc-240p_dc2naomict.bin.gz` (MD5 `8fbd6f39c060835e1f6286803fd6d8bc`) + `dc-240p_dc2naomict.vmu` vacía en
-  `/boot/roms/`, fila "240p Test Suite (Dreamcast)" en el CSV (copia `romsinfo.csv.bak_240p`). **Sin probar en placa.**
+  `/boot/roms/`, fila "240p Test Suite (Dreamcast)" en el CSV (copia `romsinfo.csv.bak_240p`). ✅ **Probado en placa** el mismo día
+  (cargado desde `load.php`; el usuario: "funciona bien!").
   Cosas a mirar en placa: la lectura de la BIOS (Hardware Tests > BIOS) en una NAOMI puede no tener sentido o bloquear
   el bus G1 con multibios (como `cdrom_init`); las pruebas de sonido (AICA por store queues del parche).

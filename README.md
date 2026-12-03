@@ -299,7 +299,7 @@ Parte del proyecto [naomi-wheel-games](https://github.com/0skarzer0/naomi-wheel-
   (2005, GPL; con libdreamscript/kjs, el motor JavaScript de KDE), sus menús v1.1 de **Christuserloeser**, y los
   fuentes conservados en dcemulation.org. Recompilado con la KallistiOS actual y kos-ports (zlib, libpng, libjpeg,
   parallax, imageload…); `build_nesterse.sh` descarga los fuentes de nuestro fork.
-- **240p Test Suite** (`homebrew/240p/`, perfil `240p`; en Flycast va, sin probar en placa): las cartas de ajuste de
+- **240p Test Suite** (`homebrew/240p/`, perfil `240p`; funciona en placa): las cartas de ajuste de
   **Artemio Urbina** ([240pTestSuite](https://github.com/ArtemioUrbina/240pTestSuite), GPL-2.0), versión de Dreamcast
   (PVR), y todos los que aparecen en sus créditos. Su código no se incluye: `build_240p.sh` lo descarga y lo compila
   con nuestra KallistiOS.
