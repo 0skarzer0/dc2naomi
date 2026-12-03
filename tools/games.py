@@ -832,7 +832,9 @@ GAMES["fzerox_dbg"] = dict(GAMES["fzerox"], title="F-ZERO X DBG", flags=0x9C0C) 
 # IP.BIN, 1ST_READ.BIN, PSX.EXE (the game's data is taken from it at boot) and DATA.ISO (the data track's files).
 GAMES["rr"] = {
     "title": "RIDGE RACER",
-    "pads": "wheel",
+    # 2026-12-03, the user's choice: lever = up/down (the neGcon's gears: down = up a gear, up = down a gear),
+    # START + lever = B/A (neGcon B/A), START + brake/gas = X/Y (neGcon R / L) as in "wheel"
+    "pads": "wheelud",
     "region": 1,
     "language": 1,
     "layout": "rebuild",
