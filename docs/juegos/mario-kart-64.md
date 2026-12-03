@@ -141,3 +141,13 @@ Esquema del usuario, en el residente (`DIMM_PAD_MK64`) y en el parche del juego:
 - El perfil `dkr` (Diddy Kong Racing, otra sesión) usa los mismos mandos y hereda el cambio.
 - Primera versión (2026-11-26, commit `40262b7`): acelerador + START era stick abajo + Z; el usuario prefirió solo
   stick abajo.
+
+## Todo desbloqueado (2026-12-03)
+
+- Las cuatro copas de Grand Prix (16 circuitos) y las cuatro arenas de Batalla ya se pueden elegir desde el principio
+  en el juego original. Lo único bloqueado es el **modo Extra** (los circuitos en espejo), que se abre con las cuatro
+  copas de oro en 150cc guardadas en la partida; aquí no hay partida guardada.
+- El parche del juego hace que `has_unlocked_extra_mode()` (`src/save.c`) devuelva siempre 1 bajo `NAOMI_HOST`. Sale
+  EXTRA debajo de 150cc y el título pasa a la versión de "todo conseguido".
+- Probado en Flycast en inglés y en español. En la Pi solo está el español (`dc-mk64es_dc2naomict.bin.gz`; el inglés
+  se borró el 2026-12-02 a petición del usuario); la anterior, en `/root/dc-mk64es_dc2naomict.bin.gz.antes-extra-2026-12-03`.

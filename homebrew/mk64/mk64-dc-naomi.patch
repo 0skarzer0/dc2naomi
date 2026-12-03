@@ -310,3 +310,19 @@ index e14a951f..7a8706ea 100644
 +#endif
      }
  }
+diff --git a/src/save.c b/src/save.c
+index d112852d..23004410 100644
+--- a/src/save.c
++++ b/src/save.c
+@@ -434,7 +434,11 @@ s32 is_cc_mode_complete(s32 cc_mode) {
+ 
+ // Check if the 150CC mode has all 4 gold cups
+ s32 has_unlocked_extra_mode(void) {
++#ifdef NAOMI_HOST
++    return 1;   /* NAOMI (2026-12-03, el usuario): todo desbloqueado, sin partida guardada que lo abra */
++#else
+     return is_cc_mode_complete(CC_150);
++#endif
+ }
+ 
+ // Check if the Extra mode has all 4 gold cups

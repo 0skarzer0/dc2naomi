@@ -67,7 +67,7 @@ git -C "$WORK/mk64-dc" checkout -q "$MK64_REV"
 # the game's NAOMI changes (frame pacing and the naomi_med measurements, all under NAOMI_HOST;
 # see docs/juegos/mario-kart-64.md), applied once
 if ! git -C "$WORK/mk64-dc" apply -R --check "$HERE/mk64-dc-naomi.patch" 2>/dev/null; then
-    git -C "$WORK/mk64-dc" checkout -- src/gfx/gfx_dc.c src/gfx/gfx_pvr.c src/gfx/gfx_retro_dc.c src/main.c
+    git -C "$WORK/mk64-dc" checkout -- src/gfx/gfx_dc.c src/gfx/gfx_pvr.c src/gfx/gfx_retro_dc.c src/main.c src/save.c
     git -C "$WORK/mk64-dc" apply "$HERE/mk64-dc-naomi.patch"
 fi
 sed -e "s#KOS_BASE=\"/opt/toolchains/dc/kos\"#KOS_BASE=\"$KOS\"#" \
