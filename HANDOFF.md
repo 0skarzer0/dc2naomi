@@ -310,9 +310,11 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   Mapa `wheelud` (elección del usuario): palanca = arriba/abajo (marchas), START + palanca = B/A. Contador de fps
   arriba a la derecha. La imagen pesa 48 MB comprimida (28 s de envío). Lectura en directo: `live.py 10.0.0.4
   <_naomi_live de rr.elf>`. **Ojo al medir velocidad:** la caché de instrucciones (8 KB) mueve los tiempos hasta 6 ms
-  según dónde caiga el código; el grupo caliente va ahora en un sitio fijo (`build_rr.sh`). Falta: que el usuario vea
-  las texturas con perspectiva y las marchas, colores (pantalla gigante en magenta). Plan y diario:
-  `rr-naomi/docs/plan.md`.
+  según dónde caiga el código; el grupo caliente va ahora en un sitio fijo (`build_rr.sh`). Fallos de las fotos del
+  usuario arreglados en Flycast y subidos a la .251 (sin ver aún en el mueble): el letterbox de la salida (E3/E4
+  solo recortan), gradas y edificios (ventana de texturas E2) y las líneas azules de la carretera (las caras enteras
+  crecen un píxel). Falta que el usuario lo confirme, el recuadro verde de arriba y la pantalla gigante del edificio.
+  Plan y diario: `rr-naomi/docs/plan.md`.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
   - **Wave Race 64**, de [LLONSIT/Wave-Race-64](https://github.com/LLONSIT/Wave-Race-64) (proyecto principal), con el fork
