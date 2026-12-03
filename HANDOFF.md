@@ -311,9 +311,11 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
   arriba a la derecha. La imagen pesa 48 MB comprimida (28 s de envío). Lectura en directo: `live.py 10.0.0.4
   <_naomi_live de rr.elf>`. **Ojo al medir velocidad:** la caché de instrucciones (8 KB) mueve los tiempos hasta 6 ms
   según dónde caiga el código; el grupo caliente va ahora en un sitio fijo (`build_rr.sh`). Fallos de las fotos del
-  usuario arreglados en Flycast y subidos a la .251 (sin ver aún en el mueble): el letterbox de la salida (E3/E4
-  solo recortan), gradas y edificios (ventana de texturas E2) y las líneas azules de la carretera (las caras enteras
-  crecen un píxel). Falta que el usuario lo confirme, el recuadro verde de arriba y la pantalla gigante del edificio.
+  usuario: salida, gradas, edificios y pantalla gigante arreglados (el usuario: "todo arreglado menos..."); el
+  rectángulo del cielo (solo en placa: listas de tiles de la PowerVR llenas de polígonos fuera de pantalla) y las
+  líneas azules (grietas a doble resolución) arreglados el 2026-12-04, sin ver aún. Los 12 coches y el negro
+  desbloqueados desde el arranque, y récords/opciones en la VMU (`RIDGERCR.SAV`, `port/rr_save.c`; en la .251,
+  `dc-rr_dc2naomict.vmu` con su vigilante).
   Plan y diario: `rr-naomi/docs/plan.md`.
 - **Candidatos a port vigilados (2026-12-02, sin empezar).** Revisados a partir de la lista
   [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games):
