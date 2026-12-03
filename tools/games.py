@@ -957,6 +957,24 @@ GAMES["nesterse"] = {
 }
 GAMES["nesterse_dbg"] = dict(GAMES["nesterse"], title="NESTERSE DBG", flags=0x9C0C)  # + DIAG and CONSOLE
 
+# 240p Test Suite 2.03+ (Artemio Urbina, Dreamcast PVR version) from homebrew/240p/build_240p.sh against KallistiOS
+# 680d1862 + NAOMI_HOST: starts in 480p (VGA cable), for the 31 kHz monitor of the Crazy Taxi cabinet. Disc = our
+# 1ST_READ.BIN (unscrambled) + 0GDTEX.pvr + mdf/. Crazy Taxi cabinet, NesterDC's map (wheel = left/right, lever =
+# up/down, gas = A = select, brake = B = back; START held: gas = X, brake = Y, lever = L/R). Settings in the emulated VMU.
+GAMES["240p"] = {
+    "title": "240P TEST SUITE",
+    "pads": "nes",
+    "region": 1,
+    "language": 1,
+    "layout": "rebuild",
+    "rock_ridge": True,
+    "volume": "240PSUITEDC",
+    "flags": 0x9404,      # as nesterse: no user break, GD DMA reads in one call, no IP.BIN bootstrap, emulated VMU
+    "hook_pc": [],
+    "groups": [],
+}
+GAMES["240p_dbg"] = dict(GAMES["240p"], title="240P TEST DBG", flags=0x9C0C)  # + DIAG and CONSOLE
+
 # Gens4All 4.3 (TapamN, Mega Drive) from github.com/0skarzer0/gens4all-naomi (build_gens4all.sh: KallistiOS 680d1862
 # + NAOMI_HOST, SDL[DH]). Disc = gamelist.bin + ROMs (.bin/.zip, e.g. the Gens4Dreams disc) + our 1ST_READ.BIN
 # (unscrambled). Standard cabinet: buttons 1-6 = A B X Y L R (Genesis C = A, B = B/X, A = Y). SRAM in the emulated VMU.

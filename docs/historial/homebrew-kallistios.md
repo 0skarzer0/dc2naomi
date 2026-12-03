@@ -334,3 +334,28 @@ derecha vuelve al explorador**, como en 7.1 (aquí al instante, sin los 300 ms).
 El usuario aportó NesterDC SE v1.1 (Christuserloeser, 2008-12-09; build modificada de NesterDC SE, binario + scripts .js; **no está en el repo**). Imagen sin recompilar: `1ST_READ.BIN` + `IP.BIN` del paquete tal cual, carpeta `NES/` con las ROMs del usuario (nombres ≤46+3 caracteres, sin paréntesis; estructura de carpetas conservada) y `REBUILD=1 ./build.sh nesterse DISCO SALIDA.bin`. Mismo perfil de mandos `nes` (START+acelerador = X = subir de carpeta; B = volver al menú principal). `1ST_READ.BIN` viene **scrambled**: se desbloquea con `scramble -d` (KOS utils) antes de meterlo en el disco. Imagen generada 2026-11-20 (143 ROMs, 28,4 MB; `h-nesterse_naomi.bin.gz`). ⚠️ Sin probar en placa: es un binario KOS 1.1.8 sin parche NAOMI_HOST, puede no arrancar.
 
 **Confirmado por el usuario (2026-11-25):** la última imagen de Mario Kart 64 (palanca adelante = salto, free play / attract mudo) sí llegó a subirse a la Pi del Crazy Taxi.
+
+### 240p Test Suite (2026-12-03) — `homebrew/240p/`, perfil `240p`
+El usuario pidió las cartas de ajuste de Artemio Urbina para el mueble del Crazy Taxi, cuyo monitor **solo admite
+480p (31 kHz)**. Aportó el `.cdi` 2.03 (carpeta del usuario `240p/`), pero se **compila desde los fuentes**
+(`ArtemioUrbina/240pTestSuite`, commit `ef373f9`, `240psuite/Dreamcast/PVR`) contra KallistiOS 680d1862 + `NAOMI_HOST`,
+como NesterDC SE: `build_240p.sh [SALIDA.bin]` (con `KOS_TREE=/root/nse-build2/kos PORTS_TREE=/root/nse-build2/kos-ports`
+reutiliza el KOS ya hecho; solo necesita zlib y libkmg de kos-ports).
+- Objetivo `make nofftorde`: sin FFTW (la prueba de retardo con el micrófono de Dreamcast) ni visor de Dreameye.
+- Único cambio de código: `rumble_puru()` usa el `purupuru_effect_t` nuevo de KOS (`cont`, `motor`, `fpow`…), que la
+  680d1862 no tiene; con `NAOMI_HOST` se quita ese bloque (no hay Jump Pack en la NAOMI). Lo hace el script con
+  Python sobre la copia, respetando los CRLF del fuente.
+- **Vídeo:** el parche de KOS hace que `vid_check_cable()` devuelva VGA, y el programa arranca como en una Dreamcast
+  con cable VGA: `VIDEO_480P_SL` (las cartas de 240p dobladas a 480 líneas con scanlines por software); en sus
+  opciones quedan 480p sin scanlines y las cartas de 480 líneas. Los modos de 15 kHz (240p, 480i, 288p, 576i) los
+  esconde el propio programa con cable VGA: no hace falta tocar nada para el monitor del mueble.
+- `flashrom_get_broadcast` (PAL/NTSC) lo atiende el residente (`flash_syscall`); `cdrom_spin_down` va a las llamadas
+  de GD del residente. El disco lleva además `0GDTEX.pvr` y `mdf/` (audio de MDFourier, leído de `/cd/`).
+- Perfil `240p` = `0x9404` (como `nesterse`, con VMU emulada: el programa guarda sus ajustes), mandos `nes`
+  (volante = izquierda/derecha, palanca = arriba/abajo, acelerador = A = entrar, freno = B = volver; con START
+  pulsado: acelerador = X, freno = Y, palanca = L/R). `240p_dbg` = `0x9C0C`.
+- **Flycast:** menú principal ("VGA 480p" abajo), submenús con el acelerador y PLUGE dibujado.
+- **.251:** `dc-240p_dc2naomict.bin.gz` (MD5 `8fbd6f39c060835e1f6286803fd6d8bc`) + `dc-240p_dc2naomict.vmu` vacía en
+  `/boot/roms/`, fila "240p Test Suite (Dreamcast)" en el CSV (copia `romsinfo.csv.bak_240p`). **Sin probar en placa.**
+  Cosas a mirar en placa: la lectura de la BIOS (Hardware Tests > BIOS) en una NAOMI puede no tener sentido o bloquear
+  el bus G1 con multibios (como `cdrom_init`); las pruebas de sonido (AICA por store queues del parche).
