@@ -160,7 +160,7 @@ Esquema del usuario, en el residente (`DIMM_PAD_MK64`) y en el parche del juego:
 - Perfiles `mk64` / `mk64_dbg` (y `mk64es`, que hereda): `flags` `0x9404` / `0x9C0C` (+ `DIMM_VMU`), como F-Zero X.
 - Flycast: al arrancar, el juego crea `mk64.rec` en la VMU emulada (en RAM, `0x8de00000`).
 - Placa (.251): `dc2naomi_send.py` manda la imagen con `dc-mk64es_dc2naomict.vmu` y el vigilante la sigue; a los
-  40 s del arranque guardó los 6 bloques de `mk64.rec` en el fichero (`/var/log/dc2naomi_vmu.log`). Falta que el
-  usuario compruebe jugando que un récord o una opción siguen ahí tras volver a cargar el juego.
+  40 s del arranque guardó los 6 bloques de `mk64.rec` en el fichero (`/var/log/dc2naomi_vmu.log`). Probado en
+  placa por el usuario: "funciona perfecto" (2026-12-03).
 - Si se apaga el mueble justo después de guardar, ese guardado puede perderse: el vigilante tarda unos 2 s por bloque
   en pasarlo al fichero (`wipi/README.md`).
