@@ -1416,6 +1416,31 @@ nes_done:;
                 int sx = 128 + ((int)x - 128) * 5 / 2;
                 x = sx < 0 ? 0 : sx > 255 ? 255 : sx;
             }
+        } else if (H.pad_map == DIMM_PAD_SWR) {
+            /* Star Wars Episode I Racer (2026-12-10, the user's scheme; the game: A accelerate, X brakes, R slide,
+               L repair, B/Y roll right/left and back in menus, d-pad up camera, down look back, left map) */
+            if (start) {
+                u32 used = fwd || back || acc > 64 || brk > 64 || x < 16 || x > 239;
+                if (fwd) b |= DC_UP;
+                if (back) b |= DC_DOWN;
+                if (x < 16) b |= DC_LEFT;
+                if (x > 239) b |= DC_RIGHT;
+                if (acc > 64) b |= DC_B;
+                if (brk > 64) b |= DC_Y;
+                if (used) start_used = 1;
+                start_frames = 1;
+                x = 128;                          /* the wheel is the d-pad now, not the stick */
+                acc = brk = 0;
+            } else {
+                if (start_frames && !start_used) start_pulse = 30;
+                start_frames = 0;
+                start_used = 0;
+                if (acc > 64) b |= DC_A;
+                if (brk > 64) b |= DC_X;
+                acc = back ? 255 : 0;             /* lever back = R trigger (slide) */
+                brk = fwd ? 255 : 0;              /* lever forward = L trigger (repair) */
+            }
+            if (start_pulse) { start_pulse--; b |= DC_START; }
         } else if (H.pad_map == DIMM_PAD_MENU || H.pad_map == DIMM_PAD_POLE || H.pad_map == DIMM_PAD_MK64) {
             /* Yu Suzuki Game Works (2026-11-08): START is a plain START, but it is sent when released, and only if
                the lever was not used while it was held: START + lever forward = up, START + lever back = down

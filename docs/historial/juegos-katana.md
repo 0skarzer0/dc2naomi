@@ -469,3 +469,27 @@ Herramientas de prueba en `tools/flycast/`: `img_mkbin.py` (descomprime e inyect
 `img_setpad.py`, `img_setflag.py`, `img_hdr.py` (tabla de parches), `img_box.py` (caja negra de un volcado de Flycast).
 
 **Confirmado por el usuario (2026-11-25):** MSR v2, Test Drive Le Mans y Wacky Races (los de "otros programas") funcionan en la placa del mueble Crazy Taxi.
+
+## Star Wars Episode I Racer: mapa `swr` para el mueble Crazy Taxi (2026-12-10)
+
+La imagen `dc-swracer_dc2naomict` (2026-11-12) usaba el mapa por defecto del mueble (`wheel`): el acelerador mandaba el
+gatillo R (en este juego, derrapar) y el freno el L (reparar), así que solo se aceleraba con la palanca. El usuario
+eligió su esquema a partir del manual (A acelera, X frena, R derrapa, L repara, B/Y giran y B vuelve en los menús,
+cruceta arriba = cámara, abajo = mirar atrás, izquierda = mapa): nuevo `DIMM_PAD_SWR` (12, `"swr"` en `build_image.py`).
+
+| Mueble | Sin START | Con START pulsado |
+|---|---|---|
+| Volante | stick X (sin cruceta) | en los extremos, cruceta izquierda/derecha (stick al centro) |
+| Acelerador | A | B |
+| Freno | X | Y |
+| Palanca adelante | gatillo L (reparar) | cruceta arriba |
+| Palanca atrás | gatillo R (derrapar) | cruceta abajo |
+| START | START al soltarlo, si no se usó nada más | — |
+
+Hecho con `PAD=12 tools/newloader.py` sobre la imagen anterior (cargador nuevo de `app/make_loader.sh`, compilado en
+WSL con la KallistiOS `/opt/toolchains/dc/kos-naomi`, 9926b70a: 234508 bytes, ocupa lo mismo). En la carpeta del
+usuario: `dreamcastisos/dc-swracer_dc2naomict.bin.gz` (nueva, md5 `ff5d8170…`) y la anterior como
+`dc-swracer_dc2naomict_wheel.bin.gz`. **Flycast:** arranca, START pasa del título a la VMU y al menú, el acelerador
+entra en las pantallas. **Sin subir:** ese día las dos Pi no respondían (mueble apagado); subirla a `/boot/roms/` de la
+.251 con el mismo nombre (la fila del CSV ya vale). Nota: el turbo (stick adelante mientras se acelera, según recuerdo
+del juego) no queda en el esquema; si hace falta, sería algo con START.

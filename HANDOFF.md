@@ -184,7 +184,7 @@ Un parche VGA de la comunidad puede traer fallos propios (`lb2fe`: posición ver
 
 `pad_map` (`resident/resident.h`, `"pads"` en el perfil): 0 `ct` (Crazy Taxi 2, doble toque = salto), 1 `menu`,
 2 `joy` (mueble estándar), 3 `pole` (Namco Museum), 4 `wheel` (**por defecto del mueble Crazy Taxi**), 5 `ysgw`,
-6 `plane` (Space Harrier), 7 `ab2` (After Burner II), 8 `mk64`, 9 `wheelud` (TD6: palanca = arriba/abajo), 10 `nes`, 11 `fzx` (F-Zero X).
+6 `plane` (Space Harrier), 7 `ab2` (After Burner II), 8 `mk64`, 9 `wheelud` (TD6: palanca = arriba/abajo), 10 `nes`, 11 `fzx` (F-Zero X), 12 `swr` (Star Wars Racer).
 
 Flags más usados: `0x0004 NO_UBC` (**todos los perfiles**: el UBC cuelga la placa), `0x0008 DIAG`, `0x0200 PCSAMPLE`,
 `0x0400 SYNCREAD` y `0x1000 NOIPBOOT` (KallistiOS), `0x0040 DMA` (lecturas por DMA G1: sirve en KallistiOS),
@@ -208,6 +208,7 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 | Test Drive 6 | ✅ llega al menú (`read_chunk` 4, mandos `wheelud`) | Crazy Taxi |
 | MSR v2, Test Drive Le Mans, Wacky Races (otros programas) | ✅ funcionan (confirmado por el usuario el 2026-11-25) | Crazy Taxi |
 | SF Rush 2049 | ✅ funciona en placa (el usuario: "funciona perfectamente", 2026-12-03) tras parchear la suma de la BIOS; VMU con la partida desbloqueada `ACE` ([historial](docs/historial/juegos-katana.md#rush-2049-la-suma-de-la-bios-2026-12-03)) | Crazy Taxi |
+| Star Wars Racer `dc-swracer_dc2naomict` | mapa `swr` (esquema del usuario, 2026-12-10), probado en Flycast; **imagen nueva sin subir** (Pi apagada): en `dreamcastisos/` del usuario, subir a la .251 con el mismo nombre ([historial](docs/historial/juegos-katana.md#star-wars-episode-i-racer-mapa-swr-para-el-mueble-crazy-taxi-2026-12-10)) | Crazy Taxi |
 | Airline Pilots (NAOMI original) | CAUTION 51: ponerlo a 1 PLAYER(S) en el test; mandos pendientes | Crazy Taxi |
 | Mario Kart 64 (homebrew) `mk64` | ✅ funciona; la última imagen (palanca = salto) está subida. Ritmo de imagen arreglado (tirones en carrera del 3,8 % al 0 %, el usuario: "funciona perfecta") y mandos nuevos (freno = B; START + freno = L; acelerador + START = stick abajo): ROM principal desde el 2026-11-26, la anterior en `/boot/roms/_test/`: [docs/juegos/mario-kart-64.md](docs/juegos/mario-kart-64.md) | Crazy Taxi |
 | Mario Kart 64 en español (homebrew) `mk64es` | ✅ funciona en placa (el usuario: "funciona perfecto", 2026-11-26). Traducción de blade133bo: `ESPATCH=… build_mk64.sh` + `mk64_es.py`; misma base que `mk64`. ROM aparte `dc-mk64es_dc2naomict.bin.gz` (la única de Mario Kart en la .251 desde el 2026-12-02), con modo Extra desbloqueado y partidas en la VMU (`.vmu` al lado; probado en placa, el usuario: "funciona perfecto", 2026-12-03): [historial/homebrew-kallistios.md](docs/historial/homebrew-kallistios.md) | Crazy Taxi |
@@ -234,6 +235,8 @@ la causa de los primeros cuelgues; [historial/placa-inicial.md](docs/historial/p
 ## Pendiente
 
 - Confirmar en placa: SPF2X rehecha, NesterDC corregido.
+- Star Wars Racer con el mapa `swr`: subir `dreamcastisos/dc-swracer_dc2naomict.bin.gz` a `/boot/roms/` de la .251
+  (mismo nombre), probarlo en el mueble y apuntarlo en `pi60-juegos.md` de naomi-wheel-games.
 - Mandos de Airline Pilots.
 - Si otra imagen vieja de la .250 se cuelga como SPF2X: `newloader.py` (dcop_es, kof02, motw, rcotton_en, sf3ts,
   soulcal, ysgw, buzz_es, ikaruga, ssf2x_en, toystory2_es llevan cargadores anteriores).

@@ -72,7 +72,12 @@
                                          = A, lever forward = A+B; brake = L trigger, gas = R trigger; wheel = analog stick X
                                          (2.5x around the centre, as MK64). Held START: lever forward/back = stick up/down,
                                          brake = X, gas = both triggers (N64 Z+R), wheel right/left (half its travel) = C/Y */
-#define DIMM_PAD_AB2    7             /* After Burner II on its own: DIMM_PAD_PLANE with its own buttons and throttle (resident.c) */
+#define DIMM_PAD_SWR    12            /* Star Wars Episode I Racer (2026-12-10, the user's scheme): wheel = analog stick X
+                                         (no d-pad), gas = A (accelerate), brake = X (brakes), lever back = R trigger
+                                         (slide), lever forward = L trigger (repair); START sent on release, only if
+                                         nothing else was used while held. Held START: wheel at its ends = d-pad
+                                         left/right (stick centred), lever = d-pad up/down, gas = B, brake = Y */
+#define DIMM_PAD_AB2    7            /* After Burner II on its own: DIMM_PAD_PLANE with its own buttons and throttle (resident.c) */
 #define DIMM_PAD_WHEELUD 9            /* DIMM_PAD_WHEEL with the lever's two uses swapped: lever = up/down, START + lever =
                                          B/A (Test Drive 6, gears on the d-pad: the user's choice, 2026-11-19) */
 #define DIMM_PAD_WHEEL  4             /* Crazy Taxi cabinet default (games not tuned yet): START sent on release, only
